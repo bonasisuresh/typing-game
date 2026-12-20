@@ -1,11 +1,26 @@
 import axios from 'axios';
 
-const API_URL =
-  import.meta.env.VITE_API_URL ||
-  (import.meta.env.PROD ? '/api' : 'http://localhost:5000/api');
+function resolveApiUrl() {
+  const envUrl = (import.meta.env.VITE_API_URL || '').trim().replace(/\/$/, '');
+  const isBrowserLocal =
+    typeof window !== 'undefined' &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+
+  if (!isBrowserLocal) {
+    if (envUrl && !envUrl.includes('localhost') && !envUrl.includes('127.0.0.1')) {
+      return envUrl.endsWith('/api') ? envUrl : `${envUrl}/api`;
+    }
+    if (typeof window !== 'undefined' && window.location.hostname.endsWith('.vercel.app')) {
+      return 'https://typing-game-mv5d.onrender.com/api';
+    }
+    return '/api';
+  }
+
+  return envUrl || 'http://localhost:5000/api';
+}
 
 const api = axios.create({
-  baseURL: API_URL,
+  baseURL: resolveApiUrl(),
   headers: {
     'Content-Type': 'application/json',
   },
