@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: typing-battle-arena-backend
+    runtime: node
+    buildCommand: npm install --prefix backend
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
