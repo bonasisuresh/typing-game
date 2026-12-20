@@ -29,7 +29,10 @@ export default function AuthPage() {
       }
       navigate(redirectTo, { replace: true });
     } catch (err) {
-      addToast(err.response?.data?.message || 'Authentication failed. Please try again.', 'error');
+      const msg = !err.response
+        ? 'Cannot reach the backend server. Run `npm run dev` locally or set VITE_API_URL in Vercel.'
+        : err.response?.data?.message || 'Authentication failed. Please try again.';
+      addToast(msg, 'error');
     } finally {
       setSubmitting(false);
     }
