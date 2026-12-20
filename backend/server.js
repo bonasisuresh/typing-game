@@ -17,9 +17,28 @@ const { initMultiplayerSocket } = require('./sockets/multiplayerSocket');
 const app = express();
 const server = http.createServer(app);
 
+const allowedOrigins = (config.clientUrl || '')
+  .split(',')
+  .map((u) => u.trim().replace(/\/$/, ''))
+  .filter(Boolean);
+
+function corsOriginCheck(origin, callback) {
+  if (!origin) return callback(null, true);
+  const normalized = origin.replace(/\/$/, '');
+  if (
+    allowedOrigins.includes(normalized) ||
+    normalized.endsWith('.vercel.app') ||
+    normalized.endsWith('.onrender.com') ||
+    normalized.startsWith('http://localhost:')
+  ) {
+    return callback(null, true);
+  }
+  return callback(null, false);
+}
+
 const io = new Server(server, {
   cors: {
-    origin: config.clientUrl,
+    origin: corsOriginCheck,
     methods: ['GET', 'POST'],
     credentials: true,
   },
@@ -30,7 +49,7 @@ initMultiplayerSocket(io);
 
 app.use(
   cors({
-    origin: config.clientUrl,
+    origin: corsOriginCheck,
     credentials: true,
   })
 );
