@@ -31,16 +31,16 @@ export function AuthProvider({ children }) {
     fetchMe();
   }, [fetchMe]);
 
-  const login = async (email, password) => {
-    const { data } = await api.post('/auth/login', { email, password });
+  const login = async (identifier, password) => {
+    const { data } = await api.post('/auth/login', { identifier, password });
     localStorage.setItem('tba_token', data.token);
     setToken(data.token);
     setUser(data.user);
     return data.user;
   };
 
-  const register = async (username, email, password) => {
-    const { data } = await api.post('/auth/register', { username, email, password });
+  const register = async (username, password) => {
+    const { data } = await api.post('/auth/register', { username, password });
     localStorage.setItem('tba_token', data.token);
     setToken(data.token);
     setUser(data.user);
