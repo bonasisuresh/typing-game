@@ -1,0 +1,61 @@
+const http = require('http');
+const express = require('express');
+const cors = require('cors');
+const { Server } = require('socket.io');
+const config = require('./config/env');
+
+const authRoutes = require('./routes/authRoutes');
+const gameRoutes = require('./routes/gameRoutes');
+const leaderboardRoutes = require('./routes/leaderboardRoutes');
+const profileRoutes = require('./routes/profileRoutes');
+const friendsRoutes = require('./routes/friendsRoutes');
+const roomRoutes = require('./routes/roomRoutes');
+const { initMultiplayerSocket } = require('./sockets/multiplayerSocket');
+
+const app = express();
+const server = http.createServer(app);
+
+const io = new Server(server, {
+  cors: {
+    origin: config.clientUrl,
+    methods: ['GET', 'POST'],
+    credentials: true,
+  },
+});
+
+app.set('io', io);
+initMultiplayerSocket(io);
+
+app.use(
+  cors({
+    origin: config.clientUrl,
+    credentials: true,
+  })
+);
+app.use(express.json());
+
+// Health check
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'ok', service: 'Typing Battle Arena API' });
+});
+
+// REST API Routes
+app.use('/api/auth', authRoutes);
+app.use('/api/games', gameRoutes);
+app.use('/api/leaderboard', leaderboardRoutes);
+app.use('/api/profile', profileRoutes);
+app.use('/api/friends', friendsRoutes);
+app.use('/api/rooms', roomRoutes);
+
+// Global error handler
+app.use((err, req, res, next) => {
+  console.error('[API Error]', err);
+  const status = err.statusCode || 500;
+  res.status(status).json({
+    message: err.message || 'Internal server error',
+  });
+});
+
+server.listen(config.port, () => {
+  console.log(`Typing Battle Arena backend running on http://localhost:${config.port}`);
+});
