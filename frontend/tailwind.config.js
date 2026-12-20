@@ -4,25 +4,26 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Orbitron', 'Inter', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        display: ['Outfit', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'monospace'],
       },
       colors: {
-        arena: {
-          bg: '#070913',
-          surface: '#0f1424',
-          card: '#131a2e',
-          border: '#1f2947',
-          purple: '#8b5cf6',
-          blue: '#3b82f6',
-          cyan: '#06b6d4',
+        blush: {
+          50: '#FDF9F9',
+          100: '#F9EEEE',
+          200: '#F5DEDE',
+          300: '#F2AEAD',
+          500: '#D97276',
+          600: '#C4555D',
+          700: '#9E3B42',
+          900: '#2B1B1D',
         },
       },
       boxShadow: {
-        neon: '0 0 20px rgba(6, 182, 212, 0.25), 0 0 40px rgba(139, 92, 246, 0.15)',
-        'neon-purple': '0 0 25px rgba(139, 92, 246, 0.35)',
-        'neon-cyan': '0 0 25px rgba(6, 182, 212, 0.35)',
+        neon: '0 10px 30px -8px rgba(242, 174, 173, 0.45)',
+        'neon-purple': '0 10px 28px -6px rgba(217, 114, 118, 0.35)',
+        'neon-cyan': '0 10px 28px -6px rgba(242, 174, 173, 0.5)',
       },
       animation: {
         'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',

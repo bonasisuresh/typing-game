@@ -118,46 +118,46 @@ export default function SoloPlayPage() {
           Change Setup
         </Link>
 
-        <div className="flex items-center gap-2 text-xs text-slate-400">
-          <span className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 uppercase font-semibold text-purple-300">
+        <div className="flex items-center gap-2 text-xs">
+          <span className="px-2.5 py-1 rounded-lg bg-[#F5DEDE] border border-[#F2AEAD] uppercase font-semibold text-[#9E3B42]">
             {difficulty}
           </span>
-          <span className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 font-semibold text-cyan-300">
+          <span className="px-2.5 py-1 rounded-lg bg-[#F9EEEE] border border-[#F5DEDE] font-semibold text-[#5C3A3E]">
             {activeCategory}
           </span>
         </div>
       </div>
 
-      {/* IN-GAME VIEW: Only Live Stats, Time, Paragraph & Typing Input */}
+      {/* IN-GAME VIEW */}
       {status !== 'finished' && (
         <>
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
-            <StatTile icon={Clock} label="Time Left" value={`${timeLeft}s`} accent="text-cyan-400" />
-            <StatTile icon={Gauge} label="WPM" value={stats.wpm} accent="text-purple-400" />
-            <StatTile icon={Zap} label="CPM" value={stats.cpm} accent="text-blue-400" />
+            <StatTile icon={Clock} label="Time Left" value={`${timeLeft}s`} accent="text-[#C4555D]" />
+            <StatTile icon={Gauge} label="WPM" value={stats.wpm} accent="text-[#9E3B42]" />
+            <StatTile icon={Zap} label="CPM" value={stats.cpm} accent="text-[#B0454D]" />
             <StatTile
               icon={Target}
               label="Accuracy"
               value={`${stats.accuracy}%`}
-              accent="text-emerald-400"
+              accent="text-emerald-700"
             />
             <StatTile
               icon={CheckCircle}
               label="Correct"
               value={stats.correctChars}
-              accent="text-emerald-400"
+              accent="text-emerald-700"
             />
             <StatTile
               icon={XCircle}
               label="Errors"
               value={stats.incorrectChars}
-              accent="text-rose-400"
+              accent="text-rose-700"
             />
-            <StatTile icon={Award} label="Score" value={stats.score} accent="text-amber-400" />
+            <StatTile icon={Award} label="Score" value={stats.score} accent="text-[#C4555D]" />
           </div>
 
           {loadingPara ? (
-            <div className="glass-card p-12 text-center text-slate-400">Loading paragraph...</div>
+            <div className="glass-card p-12 text-center text-[#6E5255]">Loading paragraph...</div>
           ) : (
             <TypingBox
               paragraph={paragraph}
@@ -170,19 +170,19 @@ export default function SoloPlayPage() {
         </>
       )}
 
-      {/* RESULT DASHBOARD VIEW: Shown immediately after game completion */}
+      {/* RESULT DASHBOARD VIEW */}
       {status === 'finished' && finalResult && (
-        <div className="glass-card p-8 space-y-6 border-cyan-500/30">
+        <div className="glass-card p-8 space-y-6 border-[#F2AEAD] bg-[#F9EEEE]">
           <div className="text-center space-y-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#F5DEDE] text-[#9E3B42] border border-[#F2AEAD]">
               <Sparkles className="w-3.5 h-3.5" />
               Match Complete
             </span>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#2B1B1D]">
               {getPerformanceMessage(finalResult.wpm, finalResult.accuracy)}
             </h2>
             {!user && (
-              <p className="text-xs text-amber-300">
+              <p className="text-xs text-[#9E3B42]">
                 Sign in to save your scores, earn XP, and appear on the global leaderboard.
               </p>
             )}
@@ -198,8 +198,8 @@ export default function SoloPlayPage() {
           </div>
 
           {rewardInfo && (
-            <div className="p-4 rounded-xl bg-purple-500/10 border border-purple-500/30 flex flex-col sm:flex-row items-center justify-between gap-3">
-              <div className="text-sm text-purple-200 font-medium">
+            <div className="p-4 rounded-xl bg-[#F5DEDE] border border-[#F2AEAD] flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div className="text-sm text-[#9E3B42] font-semibold">
                 +{rewardInfo.xpEarned} XP earned and saved to your profile!
               </div>
               {rewardInfo.achievements.length > 0 && (
@@ -207,7 +207,7 @@ export default function SoloPlayPage() {
                   {rewardInfo.achievements.map((a) => (
                     <span
                       key={a.key}
-                      className="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30"
+                      className="px-3 py-1 rounded-full text-xs font-semibold bg-[#FDF9F9] text-[#9E3B42] border border-[#F2AEAD]"
                     >
                       Unlocked: {a.title}
                     </span>
@@ -238,8 +238,8 @@ export default function SoloPlayPage() {
 
 function StatTile({ icon: Icon, label, value, accent }) {
   return (
-    <div className="glass-card p-3.5 flex flex-col justify-between">
-      <div className="flex items-center gap-1.5 text-xs text-slate-400">
+    <div className="glass-card p-3.5 flex flex-col justify-between bg-[#FDF9F9]">
+      <div className="flex items-center gap-1.5 text-xs text-[#6E5255]">
         <Icon className={`w-3.5 h-3.5 ${accent}`} />
         <span>{label}</span>
       </div>
@@ -250,11 +250,11 @@ function StatTile({ icon: Icon, label, value, accent }) {
 
 function ResultMetric({ label, value, highlight }) {
   return (
-    <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
-      <div className="text-xs text-slate-400">{label}</div>
+    <div className="p-4 rounded-xl bg-[#FDF9F9] border border-[#F5DEDE] text-center">
+      <div className="text-xs text-[#6E5255]">{label}</div>
       <div
         className={`font-display text-2xl font-bold mt-1 ${
-          highlight ? 'text-cyan-400' : 'text-white'
+          highlight ? 'text-[#C4555D]' : 'text-[#2B1B1D]'
         }`}
       >
         {value}

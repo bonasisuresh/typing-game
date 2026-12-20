@@ -26,25 +26,25 @@ export function ToastProvider({ children }) {
         {toasts.map((t) => (
           <div
             key={t.id}
-            className={`pointer-events-auto flex items-start gap-3 px-4 py-3 rounded-xl border backdrop-blur-xl shadow-2xl text-sm font-medium transition-all ${
+            className={`pointer-events-auto flex items-start gap-3 px-4 py-3 rounded-xl border backdrop-blur-xl shadow-xl text-sm font-medium transition-all ${
               t.type === 'success'
-                ? 'bg-emerald-950/90 border-emerald-500/40 text-emerald-200'
+                ? 'bg-emerald-50/95 border-emerald-300 text-emerald-900'
                 : t.type === 'error'
-                ? 'bg-rose-950/90 border-rose-500/40 text-rose-200'
-                : 'bg-slate-900/90 border-cyan-500/40 text-slate-100'
+                ? 'bg-rose-50/95 border-rose-300 text-rose-900'
+                : 'bg-[#FDF9F9]/95 border-[#F2AEAD] text-[#2B1B1D]'
             }`}
           >
             {t.type === 'success' ? (
-              <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
             ) : t.type === 'error' ? (
-              <AlertCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
+              <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
             ) : (
-              <Info className="w-5 h-5 text-cyan-400 shrink-0 mt-0.5" />
+              <Info className="w-5 h-5 text-[#C4555D] shrink-0 mt-0.5" />
             )}
             <span className="flex-1">{t.message}</span>
             <button
               onClick={() => removeToast(t.id)}
-              className="text-slate-400 hover:text-white transition-colors"
+              className="text-[#7D5C60] hover:text-[#2B1B1D] transition-colors"
             >
               <X className="w-4 h-4" />
             </button>

@@ -33,7 +33,7 @@ export default function MultiplayerRoomPage() {
 
   const [room, setRoom] = useState(location.state?.room || null);
   const [joinError, setJoinError] = useState('');
-  const [countdown, setCountdown] = useState(null); // { count, label }
+  const [countdown, setCountdown] = useState(null);
   const [typedText, setTypedText] = useState('');
   const [timeLeft, setTimeLeft] = useState(60);
   const [livePlayers, setLivePlayers] = useState([]);
@@ -43,7 +43,6 @@ export default function MultiplayerRoomPage() {
 
   const timerRef = useRef(null);
 
-  // Load friends for quick room invites
   useEffect(() => {
     api
       .get('/friends')
@@ -51,7 +50,6 @@ export default function MultiplayerRoomPage() {
       .catch(() => {});
   }, []);
 
-  // Join room and subscribe to Socket.IO events
   useEffect(() => {
     if (!socket || !connected) return;
 
@@ -175,9 +173,9 @@ export default function MultiplayerRoomPage() {
   if (joinError) {
     return (
       <div className="max-w-lg mx-auto px-4 py-16">
-        <div className="glass-card p-8 text-center space-y-4">
-          <h2 className="font-display text-2xl font-bold text-rose-400">Room Unavailable</h2>
-          <p className="text-sm text-slate-300">{joinError}</p>
+        <div className="glass-card p-8 text-center space-y-4 bg-[#F9EEEE]">
+          <h2 className="font-display text-2xl font-bold text-[#C4555D]">Room Unavailable</h2>
+          <p className="text-sm text-[#5C3A3E]">{joinError}</p>
           <Link to="/multiplayer" className="neon-btn-primary inline-flex">
             Back to Multiplayer Lobby
           </Link>
@@ -189,7 +187,7 @@ export default function MultiplayerRoomPage() {
   if (!room) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
-        <div className="w-10 h-10 rounded-full border-2 border-cyan-500 border-t-transparent animate-spin" />
+        <div className="w-10 h-10 rounded-full border-2 border-[#C4555D] border-t-transparent animate-spin" />
       </div>
     );
   }
@@ -202,18 +200,18 @@ export default function MultiplayerRoomPage() {
       <CountdownOverlay count={countdown?.count} label={countdown?.label} />
 
       {/* Top Room Header */}
-      <div className="glass-card p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="glass-card p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#F9EEEE]">
         <div className="flex items-center gap-4">
           <button
             onClick={handleLeaveRoom}
-            className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white"
+            className="p-2.5 rounded-xl bg-[#FDF9F9] border border-[#F5DEDE] text-[#5C3A3E] hover:text-[#2B1B1D]"
             title="Leave Room"
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
           <div>
-            <div className="text-xs uppercase tracking-wider text-slate-400">Room Code</div>
-            <div className="font-display text-2xl font-black tracking-[0.2em] text-cyan-400">
+            <div className="text-xs uppercase tracking-wider text-[#6E5255]">Room Code</div>
+            <div className="font-display text-2xl font-black tracking-[0.2em] text-[#C4555D]">
               {room.roomCode}
             </div>
           </div>
@@ -234,16 +232,16 @@ export default function MultiplayerRoomPage() {
       {/* VIEW 1: WAITING ROOM */}
       {(room.status === 'waiting' || room.status === 'countdown') && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Players List */}
-          <div className="lg:col-span-2 glass-card p-6 space-y-5">
+          <div className="lg:col-span-2 glass-card p-6 space-y-5 bg-[#F9EEEE]">
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-xl font-bold text-white flex items-center gap-2">
-                <Users className="w-5 h-5 text-cyan-400" />
+              <h2 className="font-display text-xl font-bold text-[#2B1B1D] flex items-center gap-2">
+                <Users className="w-5 h-5 text-[#C4555D]" />
                 Players ({room.players.length}/8)
               </h2>
-              <span className="text-xs text-slate-400">
-                Difficulty: <strong className="text-white uppercase">{room.gameSettings.difficulty}</strong> •{' '}
-                <strong className="text-white">{room.gameSettings.duration}s</strong>
+              <span className="text-xs text-[#6E5255]">
+                Difficulty:{' '}
+                <strong className="text-[#2B1B1D] uppercase">{room.gameSettings.difficulty}</strong> •{' '}
+                <strong className="text-[#2B1B1D]">{room.gameSettings.duration}s</strong>
               </span>
             </div>
 
@@ -251,7 +249,7 @@ export default function MultiplayerRoomPage() {
               {room.players.map((p) => (
                 <div
                   key={p.userId}
-                  className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between"
+                  className="p-3.5 rounded-xl bg-[#FDF9F9] border border-[#F5DEDE] flex items-center justify-between"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="relative">
@@ -261,30 +259,30 @@ export default function MultiplayerRoomPage() {
                           `https://api.dicebear.com/9.x/bottts-neutral/svg?seed=${p.username}`
                         }
                         alt={p.username}
-                        className="w-10 h-10 rounded-xl bg-slate-800"
+                        className="w-10 h-10 rounded-xl bg-[#F9EEEE]"
                       />
                       <span
-                        className={`absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-slate-900 ${
-                          p.isOnline ? 'bg-emerald-400' : 'bg-slate-500'
+                        className={`absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-[#FDF9F9] ${
+                          p.isOnline ? 'bg-emerald-500' : 'bg-slate-400'
                         }`}
                       />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-sm font-semibold text-white flex items-center gap-1.5 truncate">
+                      <div className="text-sm font-semibold text-[#2B1B1D] flex items-center gap-1.5 truncate">
                         {p.username}
                         {p.userId === room.hostId && (
-                          <Crown className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                          <Crown className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                         )}
                       </div>
-                      <div className="text-xs text-slate-400">Level {p.level || 1}</div>
+                      <div className="text-xs text-[#6E5255]">Level {p.level || 1}</div>
                     </div>
                   </div>
 
                   <span
                     className={`px-2.5 py-1 rounded-full text-[11px] font-semibold ${
                       p.isReady
-                        ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
-                        : 'bg-slate-800 text-slate-400 border border-slate-700'
+                        ? 'bg-emerald-100 text-emerald-700 border border-emerald-300'
+                        : 'bg-[#F5DEDE] text-[#6E5255] border border-[#F2AEAD]'
                     }`}
                   >
                     {p.isReady ? 'Ready' : 'Not Ready'}
@@ -323,8 +321,8 @@ export default function MultiplayerRoomPage() {
           {/* Host Settings & Quick Friend Invites */}
           <div className="space-y-6">
             {isHost && (
-              <div className="glass-card p-5 space-y-4">
-                <h3 className="font-display text-sm font-bold uppercase tracking-wider text-slate-300">
+              <div className="glass-card p-5 space-y-4 bg-[#F9EEEE]">
+                <h3 className="font-display text-sm font-bold uppercase tracking-wider text-[#5C3A3E]">
                   Match Settings
                 </h3>
                 <div className="grid grid-cols-3 gap-2">
@@ -341,8 +339,8 @@ export default function MultiplayerRoomPage() {
                       }
                       className={`py-1.5 rounded-lg text-xs font-semibold border ${
                         room.gameSettings.difficulty === d.id
-                          ? 'bg-purple-600/25 border-purple-400 text-purple-200'
-                          : 'bg-slate-900 border-slate-800 text-slate-400'
+                          ? 'bg-[#F5DEDE] border-[#C4555D] text-[#9E3B42]'
+                          : 'bg-[#FDF9F9] border-[#F5DEDE] text-[#6E5255]'
                       }`}
                     >
                       {d.label}
@@ -363,8 +361,8 @@ export default function MultiplayerRoomPage() {
                       }
                       className={`py-1.5 rounded-lg text-xs font-semibold border ${
                         room.gameSettings.duration === sec
-                          ? 'bg-cyan-500/25 border-cyan-400 text-cyan-200'
-                          : 'bg-slate-900 border-slate-800 text-slate-400'
+                          ? 'bg-[#F5DEDE] border-[#C4555D] text-[#9E3B42]'
+                          : 'bg-[#FDF9F9] border-[#F5DEDE] text-[#6E5255]'
                       }`}
                     >
                       {sec}s
@@ -392,12 +390,12 @@ export default function MultiplayerRoomPage() {
               </div>
             )}
 
-            <div className="glass-card p-5 space-y-3">
-              <h3 className="font-display text-sm font-bold uppercase tracking-wider text-slate-300">
+            <div className="glass-card p-5 space-y-3 bg-[#F9EEEE]">
+              <h3 className="font-display text-sm font-bold uppercase tracking-wider text-[#5C3A3E]">
                 Invite Friends
               </h3>
               {friends.length === 0 ? (
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[#7D5C60]">
                   Add friends in the Multiplayer Lobby to invite them with one click.
                 </p>
               ) : (
@@ -405,13 +403,15 @@ export default function MultiplayerRoomPage() {
                   {friends.map((f) => (
                     <div
                       key={f.id}
-                      className="flex items-center justify-between p-2 rounded-xl bg-slate-900/80 border border-slate-800"
+                      className="flex items-center justify-between p-2 rounded-xl bg-[#FDF9F9] border border-[#F5DEDE]"
                     >
-                      <span className="text-xs font-medium text-white truncate">{f.username}</span>
+                      <span className="text-xs font-medium text-[#2B1B1D] truncate">
+                        {f.username}
+                      </span>
                       <button
                         disabled={invitedIds.has(f.id)}
                         onClick={() => handleInviteFriend(f.id)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 text-xs hover:bg-cyan-500/30 disabled:opacity-50"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F5DEDE] text-[#9E3B42] text-xs font-semibold hover:bg-[#F2AEAD]/60 disabled:opacity-50"
                       >
                         <Send className="w-3 h-3" />
                         {invitedIds.has(f.id) ? 'Sent' : 'Invite'}
@@ -428,11 +428,12 @@ export default function MultiplayerRoomPage() {
       {/* VIEW 2: REAL-TIME MULTIPLAYER RACE */}
       {room.status === 'playing' && (
         <div className="space-y-6">
-          {/* Live Race Tracks & Rankings */}
-          <div className="glass-card p-6 space-y-4">
+          <div className="glass-card p-6 space-y-4 bg-[#F9EEEE]">
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-lg font-bold text-white">Live Race Standings</h2>
-              <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 font-display font-bold">
+              <h2 className="font-display text-lg font-bold text-[#2B1B1D]">
+                Live Race Standings
+              </h2>
+              <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#F5DEDE] border border-[#F2AEAD] text-[#9E3B42] font-display font-bold">
                 <Clock className="w-4 h-4" />
                 {timeLeft}s
               </div>
@@ -442,11 +443,11 @@ export default function MultiplayerRoomPage() {
               {livePlayers.map((p, idx) => (
                 <div
                   key={p.userId}
-                  className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2"
+                  className="p-3 rounded-xl bg-[#FDF9F9] border border-[#F5DEDE] space-y-2"
                 >
                   <div className="flex items-center justify-between text-xs sm:text-sm">
                     <div className="flex items-center gap-2.5">
-                      <span className="font-display font-bold text-cyan-400 w-5">#{idx + 1}</span>
+                      <span className="font-display font-bold text-[#C4555D] w-5">#{idx + 1}</span>
                       <img
                         src={
                           p.profilePicture ||
@@ -455,24 +456,24 @@ export default function MultiplayerRoomPage() {
                         alt={p.username}
                         className="w-6 h-6 rounded-md"
                       />
-                      <span className="font-semibold text-white">
+                      <span className="font-semibold text-[#2B1B1D]">
                         {p.username} {p.userId === user?.id && '(You)'}
                       </span>
                       {p.finished && (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-700 border border-emerald-300">
                           Finished ({p.completionTime}s)
                         </span>
                       )}
                     </div>
                     <div className="flex items-center gap-4 font-mono text-xs">
-                      <span className="text-purple-300 font-semibold">{p.wpm} WPM</span>
-                      <span className="text-emerald-300">{p.accuracy}%</span>
-                      <span className="text-cyan-300">{p.progress}%</span>
+                      <span className="text-[#9E3B42] font-semibold">{p.wpm} WPM</span>
+                      <span className="text-emerald-700">{p.accuracy}%</span>
+                      <span className="text-[#C4555D] font-semibold">{p.progress}%</span>
                     </div>
                   </div>
-                  <div className="h-2 rounded-full bg-slate-800 overflow-hidden">
+                  <div className="h-2 rounded-full bg-[#F5DEDE] overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-purple-500 via-blue-500 to-cyan-400 transition-all duration-150"
+                      className="h-full rounded-full bg-gradient-to-r from-[#F2AEAD] via-[#D97276] to-[#C4555D] transition-all duration-150"
                       style={{ width: `${p.progress || 0}%` }}
                     />
                   </div>
@@ -481,7 +482,6 @@ export default function MultiplayerRoomPage() {
             </div>
           </div>
 
-          {/* Typing Box */}
           <TypingBox
             paragraph={room.paragraph}
             typedText={typedText}
@@ -496,14 +496,13 @@ export default function MultiplayerRoomPage() {
       {/* VIEW 3: MULTIPLAYER RESULTS */}
       {room.status === 'finished' && results && (
         <div className="space-y-6">
-          {/* Podium Top 3 */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {results.slice(0, 3).map((r, idx) => {
               const titles = ['Champion', 'Runner-up', 'Third Position'];
               const colors = [
-                'from-amber-500/20 to-yellow-500/5 border-amber-400/50 text-amber-300',
-                'from-slate-400/20 to-slate-500/5 border-slate-400/40 text-slate-200',
-                'from-orange-500/20 to-amber-700/5 border-orange-400/40 text-orange-300',
+                'from-[#F2AEAD]/45 to-[#FDF9F9] border-[#C4555D] text-[#9E3B42]',
+                'from-[#F5DEDE] to-[#FDF9F9] border-[#F2AEAD] text-[#5C3A3E]',
+                'from-[#F9EEEE] to-[#FDF9F9] border-[#F5DEDE] text-[#6E5255]',
               ];
               return (
                 <div
@@ -512,18 +511,18 @@ export default function MultiplayerRoomPage() {
                 >
                   <div className="flex justify-center">
                     {idx === 0 ? (
-                      <Trophy className="w-10 h-10 text-amber-400" />
+                      <Trophy className="w-10 h-10 text-amber-500" />
                     ) : (
                       <Medal className="w-9 h-9" />
                     )}
                   </div>
                   <div className="text-xs uppercase tracking-widest font-bold">{titles[idx]}</div>
-                  <div className="font-display text-xl font-bold text-white">{r.username}</div>
+                  <div className="font-display text-xl font-bold text-[#2B1B1D]">{r.username}</div>
                   <div className="flex justify-center gap-4 text-sm font-mono">
-                    <span className="text-cyan-300">{r.wpm} WPM</span>
-                    <span className="text-emerald-300">{r.accuracy}%</span>
+                    <span className="text-[#C4555D] font-semibold">{r.wpm} WPM</span>
+                    <span className="text-emerald-700">{r.accuracy}%</span>
                   </div>
-                  <div className="text-xs text-slate-400">
+                  <div className="text-xs text-[#6E5255]">
                     Time: {r.completionTime}s • Score: {r.score}
                   </div>
                 </div>
@@ -531,12 +530,13 @@ export default function MultiplayerRoomPage() {
             })}
           </div>
 
-          {/* Full Rankings Table */}
-          <div className="glass-card p-6 overflow-x-auto">
-            <h3 className="font-display text-lg font-bold text-white mb-4">Final Match Rankings</h3>
+          <div className="glass-card p-6 overflow-x-auto bg-[#F9EEEE]">
+            <h3 className="font-display text-lg font-bold text-[#2B1B1D] mb-4">
+              Final Match Rankings
+            </h3>
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-slate-800 text-xs uppercase text-slate-400">
+                <tr className="border-b border-[#F5DEDE] text-xs uppercase text-[#6E5255]">
                   <th className="py-3 px-3">Rank</th>
                   <th className="py-3 px-3">Player</th>
                   <th className="py-3 px-3">WPM</th>
@@ -545,22 +545,21 @@ export default function MultiplayerRoomPage() {
                   <th className="py-3 px-3">Score</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/70">
+              <tbody className="divide-y divide-[#F5DEDE]">
                 {results.map((r) => (
-                  <tr key={r.userId} className="hover:bg-slate-900/50">
-                    <td className="py-3 px-3 font-display font-bold text-cyan-400">#{r.rank}</td>
-                    <td className="py-3 px-3 font-semibold text-white">{r.username}</td>
-                    <td className="py-3 px-3 font-mono text-purple-300">{r.wpm}</td>
-                    <td className="py-3 px-3 font-mono text-emerald-300">{r.accuracy}%</td>
-                    <td className="py-3 px-3 font-mono text-slate-300">{r.completionTime}s</td>
-                    <td className="py-3 px-3 font-mono text-amber-300">{r.score}</td>
+                  <tr key={r.userId} className="hover:bg-[#FDF9F9]/70">
+                    <td className="py-3 px-3 font-display font-bold text-[#C4555D]">#{r.rank}</td>
+                    <td className="py-3 px-3 font-semibold text-[#2B1B1D]">{r.username}</td>
+                    <td className="py-3 px-3 font-mono text-[#9E3B42]">{r.wpm}</td>
+                    <td className="py-3 px-3 font-mono text-emerald-700">{r.accuracy}%</td>
+                    <td className="py-3 px-3 font-mono text-[#5C3A3E]">{r.completionTime}s</td>
+                    <td className="py-3 px-3 font-mono text-[#C4555D] font-semibold">{r.score}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
 
-          {/* Action Buttons */}
           <div className="flex flex-wrap items-center justify-center gap-4">
             {isHost && (
               <button

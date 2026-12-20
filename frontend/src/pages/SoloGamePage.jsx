@@ -22,25 +22,25 @@ export default function SoloGamePage() {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
       {/* Header */}
       <div className="text-center space-y-3">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-semibold">
-          <Zap className="w-4 h-4 text-cyan-400" />
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F5DEDE] border border-[#F2AEAD] text-[#9E3B42] text-xs font-semibold">
+          <Zap className="w-4 h-4 text-[#C4555D]" />
           NORMAL MODE
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">
+        <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#2B1B1D]">
           Solo Practice Setup
         </h1>
-        <p className="text-sm sm:text-base text-slate-400 max-w-xl mx-auto">
+        <p className="text-sm sm:text-base text-[#6E5255] max-w-xl mx-auto">
           Choose your difficulty, timer, and paragraph category, then enter the distraction-free
           typing arena.
         </p>
       </div>
 
       {/* Setup Card */}
-      <div className="glass-card p-6 sm:p-8 space-y-8">
+      <div className="glass-card p-6 sm:p-8 space-y-8 bg-[#F9EEEE]">
         {/* Difficulty */}
         <div className="space-y-3">
-          <label className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-300">
-            <Shield className="w-4 h-4 text-purple-400" />
+          <label className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#5C3A3E]">
+            <Shield className="w-4 h-4 text-[#C4555D]" />
             Select Difficulty
           </label>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -51,12 +51,12 @@ export default function SoloGamePage() {
                 onClick={() => setDifficulty(d.id)}
                 className={`p-4 rounded-xl text-left border transition-all ${
                   difficulty === d.id
-                    ? 'bg-purple-600/20 border-purple-400 shadow-neon-purple'
-                    : 'bg-slate-900/80 border-slate-800 hover:border-slate-700'
+                    ? 'bg-[#F5DEDE] border-[#C4555D] shadow-neon'
+                    : 'bg-[#FDF9F9] border-[#F5DEDE] hover:border-[#F2AEAD]'
                 }`}
               >
-                <div className="font-display font-bold text-white text-sm">{d.label}</div>
-                <div className="text-xs text-slate-400 mt-1">{d.desc}</div>
+                <div className="font-display font-bold text-[#2B1B1D] text-sm">{d.label}</div>
+                <div className="text-xs text-[#6E5255] mt-1">{d.desc}</div>
               </button>
             ))}
           </div>
@@ -64,8 +64,8 @@ export default function SoloGamePage() {
 
         {/* Duration */}
         <div className="space-y-3">
-          <label className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-300">
-            <Clock className="w-4 h-4 text-cyan-400" />
+          <label className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#5C3A3E]">
+            <Clock className="w-4 h-4 text-[#C4555D]" />
             Select Duration
           </label>
           <div className="grid grid-cols-3 gap-3">
@@ -76,8 +76,8 @@ export default function SoloGamePage() {
                 onClick={() => setDuration(sec)}
                 className={`py-3.5 px-4 rounded-xl font-display font-bold text-base border transition-all ${
                   duration === sec
-                    ? 'bg-cyan-500/20 border-cyan-400 text-cyan-200 shadow-neon-cyan'
-                    : 'bg-slate-900/80 border-slate-800 text-slate-400 hover:text-white'
+                    ? 'bg-[#F5DEDE] border-[#C4555D] text-[#9E3B42] shadow-neon'
+                    : 'bg-[#FDF9F9] border-[#F5DEDE] text-[#6E5255] hover:text-[#2B1B1D]'
                 }`}
               >
                 {sec} Seconds
@@ -88,8 +88,8 @@ export default function SoloGamePage() {
 
         {/* Category */}
         <div className="space-y-3">
-          <label className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-300">
-            <BookOpen className="w-4 h-4 text-blue-400" />
+          <label className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#5C3A3E]">
+            <BookOpen className="w-4 h-4 text-[#C4555D]" />
             Select Paragraph Category
           </label>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -100,8 +100,8 @@ export default function SoloGamePage() {
                 onClick={() => setCategory(c)}
                 className={`py-3 px-4 rounded-xl text-sm font-semibold border transition-all ${
                   category === c
-                    ? 'bg-blue-600/25 border-blue-400 text-blue-200'
-                    : 'bg-slate-900/80 border-slate-800 text-slate-400 hover:text-white'
+                    ? 'bg-[#F5DEDE] border-[#C4555D] text-[#9E3B42]'
+                    : 'bg-[#FDF9F9] border-[#F5DEDE] text-[#6E5255] hover:text-[#2B1B1D]'
                 }`}
               >
                 {c}

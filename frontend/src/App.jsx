@@ -54,7 +54,7 @@ export default function App() {
                   />
                 </Routes>
               </main>
-              <footer className="border-t border-slate-800/80 py-6 text-center text-xs text-slate-500">
+              <footer className="border-t border-[#F5DEDE] bg-[#F9EEEE]/60 py-6 text-center text-xs text-[#7D5C60]">
                 Typing Battle Arena &copy; {new Date().getFullYear()} • Real-Time Multiplayer Typing
                 Platform
               </footer>
