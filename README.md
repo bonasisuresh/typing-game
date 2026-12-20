@@ -62,8 +62,21 @@ Start the backend:
 npm run dev
 ```
 
-### 3. Frontend Setup
+### 3. Run Both Backend & Frontend Together (One Command)
+From the project root directory:
 ```bash
+npm install
+npm run dev
+```
+
+Or run them separately:
+```bash
+# Terminal 1 (Backend)
+cd backend
+npm install
+npm run dev
+
+# Terminal 2 (Frontend)
 cd frontend
 npm install
 cp .env.example .env
